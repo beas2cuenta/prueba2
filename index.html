@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: Midterm Exam - Canvas</title>
+  <style>
+    body {
+      font-family: "Lato", Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #2d3b45;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    .canvas-container {
+      max-width: 750px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px 40px;
+      border: 1px solid #c7cdd1;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 24px;
+      border-bottom: 1px solid #c7cdd1;
+      padding-bottom: 12px;
+      margin-top: 0;
+    }
+    .warning-box {
+      background-color: #fff3cd;
+      border-left: 5px solid #d9534f;
+      padding: 16px;
+      color: #856404;
+      font-weight: bold;
+      margin: 20px 0;
+      line-height: 1.5;
+    }
+    .btn {
+      background-color: #0374b5;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background-color: #025a8c;
+    }
+    .question-box {
+      border: 1px solid #c7cdd1;
+      border-radius: 4px;
+      margin-top: 20px;
+      display: none;
+    }
+    .question-header {
+      background-color: #f5f5f5;
+      padding: 12px 16px;
+      border-bottom: 1px solid #c7cdd1;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+    .question-body {
+      padding: 20px;
+    }
+    .option {
+      display: block;
+      padding: 12px;
+      border-top: 1px solid #eee;
+      cursor: pointer;
+    }
+    .option:hover {
+      background-color: #f9f9f9;
+    }
+    .option input {
+      margin-right: 10px;
+    }
+    .feedback {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 4px;
+      display: none;
+      font-weight: bold;
+    }
+    .correct {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .incorrect {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+
+<div class="canvas-container">
+  <h1>Neurophysiology Midterm Exam</h1>
+  
+  <div id="intro-section">
+    <div class="warning-box">
+      ATTENTION: This is a proctored, closed-note exam!<br><br>
+      Any attempt to access this exam outside of the designated time and location will result in a score of zero on this exam!<br>
+      Once you have started the exam, you must keep the exam page on Canvas open in your browser. And only the exam page on Canvas may be open on any browser. Any switching of tabs or windows on your browser will be considered cheating and result in a grade of zero on this exam!
+    </div>
+    <button class="btn" onclick="startExam()">Take the Test</button>
+  </div>
+
+  <div id="exam-section" class="question-box">
+    <div class="question-header">
+      <span>Question 1</span>
+      <span>1 pts</span>
+    </div>
+    <div class="question-body">
+      <p><strong>A local anesthetic blocks voltage-gated Na⁺ channels along an axon. A painful stimulus still produces a generator potential at the sensory ending. Why is pain not felt?</strong></p>
+      
+      <form id="quiz-form">
+        <label class="option">
+          <input type="radio" name="q1" value="correct">
+          Action potentials cannot be regenerated and conducted to the CNS
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="wrong1">
+          The brain cannot interpret pain without K⁺
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="wrong2">
+          Myelin is removed by the drug
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="wrong3">
+          The generator potential is never produced
+        </label>
+      </form>
+
+      <button class="btn" onclick="submitAnswer()">Submit Answer</button>
+      
+      <div id="feedback" class="feedback"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function startExam() {
+    document.getElementById('intro-section').style.display = 'none';
+    document.getElementById('exam-section').style.display = 'block';
+  }
+
+  function submitAnswer() {
+    const selected = document.querySelector('input[name="q1"]:checked');
+    const feedback = document.getElementById('feedback');
+
+    if (!selected) {
+      alert("Please select an answer before submitting.");
+      return;
+    }
+
+    feedback.style.display = 'block';
+
+    if (selected.value === 'correct') {
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = 'Correct! The correct answer is: "Action potentials cannot be regenerated and conducted to the CNS".';
+    } else {
+      feedback.className = 'feedback incorrect';
+      feedback.innerHTML = 'Incorrect. The correct answer is: "Action potentials cannot be regenerated and conducted to the CNS".';
+    }
+  }
+</script>
+
+</body>
+</html>
